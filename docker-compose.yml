@@ -1,0 +1,19 @@
+services:
+  mono-cs-mqqsl-db-1:
+    image: mono-cs-mqqsl-db-1:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mono-cs-mqqsl-db-1
+    ports:
+      - "8080:80"
+    environment:
+      # SQL Server connection string, written into Web.config by docker-entrypoint.ps1 (credential: taken from the shell)
+      DB_CONNECTION_STRING: ${DB_CONNECTION_STRING:?set DB_CONNECTION_STRING}
+    volumes:
+      # IIS request logs
+      - app-logs:C:\inetpub\logs
+    restart: unless-stopped
+
+volumes:
+  app-logs:
