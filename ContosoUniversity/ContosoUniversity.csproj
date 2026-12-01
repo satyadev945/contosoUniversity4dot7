@@ -16,6 +16,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="X.PagedList.Mvc.Core" Version="9.1.2" />
+    <!-- Override transitive dependency to resolve known vulnerability in System.Security.Cryptography.Pkcs 9.0.4 -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.0" />
   </ItemGroup>
 
 </Project>
