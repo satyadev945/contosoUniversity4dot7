@@ -1,78 +1,90 @@
-﻿using System;
 using System.Data.Common;
-using System.Data.Entity;
-using System.Data.Entity.Infrastructure.Interception;
-using System.Data.Entity.SqlServer;
-using System.Data.SqlClient;
 using System.Diagnostics;
-using System.Reflection;
-using System.Linq;
-using ContosoUniversity.Logging;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 namespace ContosoUniversity.DAL
 {
+    /// <summary>
+    /// EF Core command interceptor for logging SQL commands.
+    /// Replaces the EF6 SchoolInterceptorLogging (DbCommandInterceptor).
+    /// </summary>
     public class SchoolInterceptorLogging : DbCommandInterceptor
     {
-        private ILogger _logger = new Logger();
+        private readonly ILogger<SchoolInterceptorLogging> _logger;
         private readonly Stopwatch _stopwatch = new Stopwatch();
 
-        public override void ScalarExecuting(DbCommand command, DbCommandInterceptionContext<object> interceptionContext)
+        public SchoolInterceptorLogging(ILogger<SchoolInterceptorLogging> logger)
         {
-            base.ScalarExecuting(command, interceptionContext);
-            _stopwatch.Restart();
+            _logger = logger;
         }
 
-        public override void ScalarExecuted(DbCommand command, DbCommandInterceptionContext<object> interceptionContext)
+        public override InterceptionResult<DbDataReader> ReaderExecuting(
+            DbCommand command,
+            CommandEventData eventData,
+            InterceptionResult<DbDataReader> result)
+        {
+            _stopwatch.Restart();
+            return base.ReaderExecuting(command, eventData, result);
+        }
+
+        public override DbDataReader ReaderExecuted(
+            DbCommand command,
+            CommandExecutedEventData eventData,
+            DbDataReader result)
         {
             _stopwatch.Stop();
-            if (interceptionContext.Exception != null)
-            {
-                _logger.Error(interceptionContext.Exception, "Error executing command: {0}", command.CommandText);
-            }
-            else
-            {
-                _logger.TraceApi("SQL Database", "SchoolInterceptor.ScalarExecuted", _stopwatch.Elapsed, "Command: {0}: ", command.CommandText);
-            }
-            base.ScalarExecuted(command, interceptionContext);
+            _logger.LogInformation("SQL Database; SchoolInterceptor.ReaderExecuted; Elapsed: {Elapsed}; Command: {CommandText}",
+                _stopwatch.Elapsed, command.CommandText);
+            return base.ReaderExecuted(command, eventData, result);
         }
 
-        public override void NonQueryExecuting(DbCommand command, DbCommandInterceptionContext<int> interceptionContext)
+        public override void CommandFailed(
+            DbCommand command,
+            CommandErrorEventData eventData)
         {
-            base.NonQueryExecuting(command, interceptionContext);
-            _stopwatch.Restart();
+            _logger.LogError(eventData.Exception, "Error executing command: {CommandText}", command.CommandText);
+            base.CommandFailed(command, eventData);
         }
 
-        public override void NonQueryExecuted(DbCommand command, DbCommandInterceptionContext<int> interceptionContext)
+        public override InterceptionResult<object> ScalarExecuting(
+            DbCommand command,
+            CommandEventData eventData,
+            InterceptionResult<object> result)
+        {
+            _stopwatch.Restart();
+            return base.ScalarExecuting(command, eventData, result);
+        }
+
+        public override object? ScalarExecuted(
+            DbCommand command,
+            CommandExecutedEventData eventData,
+            object? result)
         {
             _stopwatch.Stop();
-            if (interceptionContext.Exception != null)
-            {
-                _logger.Error(interceptionContext.Exception, "Error executing command: {0}", command.CommandText);
-            }
-            else
-            {
-                _logger.TraceApi("SQL Database", "SchoolInterceptor.NonQueryExecuted", _stopwatch.Elapsed, "Command: {0}: ", command.CommandText);
-            }
-            base.NonQueryExecuted(command, interceptionContext);
+            _logger.LogInformation("SQL Database; SchoolInterceptor.ScalarExecuted; Elapsed: {Elapsed}; Command: {CommandText}",
+                _stopwatch.Elapsed, command.CommandText);
+            return base.ScalarExecuted(command, eventData, result);
         }
 
-        public override void ReaderExecuting(DbCommand command, DbCommandInterceptionContext<DbDataReader> interceptionContext)
+        public override InterceptionResult<int> NonQueryExecuting(
+            DbCommand command,
+            CommandEventData eventData,
+            InterceptionResult<int> result)
         {
-            base.ReaderExecuting(command, interceptionContext);
             _stopwatch.Restart();
+            return base.NonQueryExecuting(command, eventData, result);
         }
-        public override void ReaderExecuted(DbCommand command, DbCommandInterceptionContext<DbDataReader> interceptionContext)
+
+        public override int NonQueryExecuted(
+            DbCommand command,
+            CommandExecutedEventData eventData,
+            int result)
         {
             _stopwatch.Stop();
-            if (interceptionContext.Exception != null)
-            {
-                _logger.Error(interceptionContext.Exception, "Error executing command: {0}", command.CommandText);
-            }
-            else
-            {
-                _logger.TraceApi("SQL Database", "SchoolInterceptor.ReaderExecuted", _stopwatch.Elapsed, "Command: {0}: ", command.CommandText);
-            }
-            base.ReaderExecuted(command, interceptionContext);
+            _logger.LogInformation("SQL Database; SchoolInterceptor.NonQueryExecuted; Elapsed: {Elapsed}; Command: {CommandText}",
+                _stopwatch.Elapsed, command.CommandText);
+            return base.NonQueryExecuted(command, eventData, result);
         }
     }
 }

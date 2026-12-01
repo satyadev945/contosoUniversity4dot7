@@ -1,4 +1,4 @@
-﻿@model ContosoUniversity.ViewModels.InstructorIndexData
+@model ContosoUniversity.ViewModels.InstructorIndexData
 
 @{
     ViewBag.Title = "Instructors";
@@ -8,8 +8,7 @@
 <br/>
 
 <p>
-    <button class="btn btn-primary" onClick="location.href =' @Url.Action("Create", "Instructor")';return false;">Create New</button>
-   
+    <button class="btn btn-primary" onclick="location.href ='@Url.Action("Create", "Instructor")';return false;">Create New</button>
 </p>
 <br />
 <table class="table">
@@ -45,14 +44,10 @@
                 }
             </td>
             <td>
-                <button class="btn " onClick="location.href =' @Url.Action("Index", "Instructor", new { id = item.ID })';return false;">Select</button>
-                <button class="btn btn-warning" onClick="location.href =' @Url.Action("Edit", "Instructor", new { id = item.ID })';return false;">Edit</button>
-                <button class="btn btn-info" onClick="location.href =' @Url.Action("Details", "Instructor", new { id = item.ID  })';return false;">Details</button>
-                <button class="btn btn-danger" onClick="location.href =' @Url.Action("Delete", "Instructor", new { id = item.ID  })';return false;">Delete</button>
-                @*@Html.ActionLink("Select", "Index", new { id = item.ID }) |
-                @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
-                @Html.ActionLink("Details", "Details", new { id = item.ID }) |
-                @Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+                <button class="btn" onclick="location.href ='@Url.Action("Index", "Instructor", new { id = item.ID })';return false;">Select</button>
+                <button class="btn btn-warning" onclick="location.href ='@Url.Action("Edit", "Instructor", new { id = item.ID })';return false;">Edit</button>
+                <button class="btn btn-info" onclick="location.href ='@Url.Action("Details", "Instructor", new { id = item.ID })';return false;">Details</button>
+                <button class="btn btn-danger" onclick="location.href ='@Url.Action("Delete", "Instructor", new { id = item.ID })';return false;">Delete</button>
             </td>
         </tr>
     }
@@ -79,8 +74,7 @@
             }
             <tr class="@selectedRow">
                 <td>
-                    <button class="btn " onClick="location.href =' @Url.Action("Index", "Instructor", new { courseId = item.CourseID })';return false;">Select</button>
-                    @*@Html.ActionLink("Select", "Index", new { courseID = item.CourseID })*@
+                    <button class="btn" onclick="location.href ='@Url.Action("Index", "Instructor", new { courseId = item.CourseID })';return false;">Select</button>
                 </td>
                 <td>
                     @item.CourseID
@@ -89,7 +83,7 @@
                     @item.Title
                 </td>
                 <td>
-                    @item.Department.Name
+                    @item.Department?.Name
                 </td>
             </tr>
         }
@@ -109,7 +103,7 @@
             {
                 <tr>
                     <td>
-                        @item.Student.FullName
+                        @item.Student?.FullName
                     </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.Grade)
