@@ -9,7 +9,7 @@ builder.Services.AddControllersWithViews()
 
 // Register EF Core DbContext with SQL Server and EF Core interceptors
 builder.Services.AddDbContext<SchoolContext>(options =>
-    options.UseSqlServer(
+    options.UseNpgsql(
         builder.Configuration.GetConnectionString("SchoolContext")
             ?? throw new InvalidOperationException("Connection string 'SchoolContext' not found."),
         sqlOptions => sqlOptions.EnableRetryOnFailure(

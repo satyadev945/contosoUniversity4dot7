@@ -12,7 +12,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_URLS=http://+:80
-      - ConnectionStrings__SchoolContext=${SCHOOL_CONTEXT_CONNECTION_STRING:-Server=db;Database=ContosoUniversity;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;}
+      - ConnectionStrings__SchoolContext=${SCHOOL_CONTEXT_CONNECTION_STRING:-Host=db;Database=ContosoUniversity;Username=postgres;Password=postgres;}
     networks:
       - app-network
     volumes:

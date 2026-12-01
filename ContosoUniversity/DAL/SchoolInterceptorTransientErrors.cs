@@ -1,5 +1,5 @@
 using ContosoUniversity.Logging;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using System.Data.Common;
 using System.Reflection;

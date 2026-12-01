@@ -13,7 +13,7 @@
 #
 # Run (local):
 #   docker run -p 8080:80 \
-#     -e ConnectionStrings__SchoolContext="Server=${DB_HOST};Database=${DB_NAME};User Id=${DB_USER};Password=${DB_PASSWORD};" \
+#     -e ConnectionStrings__SchoolContext="Host=${DB_HOST};Database=${DB_NAME};Username=${DB_USER};Password=${DB_PASSWORD};" \
 #     contosouniversity:latest
 # =============================================================================
 
