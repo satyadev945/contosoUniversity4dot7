@@ -1,13 +1,19 @@
-﻿using System.Data.Entity;
-using System.Data.Entity.SqlServer;
-
 namespace ContosoUniversity.DAL
 {
-    public class SchoolConfiguration : DbConfiguration
+    /// <summary>
+    /// EF Core execution strategy configuration is handled in Program.cs via
+    /// options.UseSqlServer(..., opts => opts.EnableRetryOnFailure()).
+    /// This class is retained as a placeholder for any future EF Core configuration.
+    /// Replaces the EF6 DbConfiguration / SqlAzureExecutionStrategy approach.
+    /// </summary>
+    public static class SchoolConfiguration
     {
-        public SchoolConfiguration()
-        {
-            SetExecutionStrategy("System.Data.SqlClient", () => new SqlAzureExecutionStrategy());
-        }
+        // Retry-on-failure (equivalent to SqlAzureExecutionStrategy) is configured
+        // in Program.cs when registering the DbContext:
+        //   options.UseSqlServer(connectionString,
+        //       sqlOptions => sqlOptions.EnableRetryOnFailure(
+        //           maxRetryCount: 5,
+        //           maxRetryDelay: TimeSpan.FromSeconds(30),
+        //           errorNumbersToAdd: null));
     }
 }

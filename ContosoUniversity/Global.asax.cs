@@ -1,21 +1,4 @@
-﻿using ContosoUniversity.DAL;
-using System.Data.Entity.Infrastructure.Interception;
-using System.Web.Mvc;
-using System.Web.Optimization;
-using System.Web.Routing;
-
-namespace ContosoUniversity
-{
-    public class MvcApplication : System.Web.HttpApplication
-    {
-        protected void Application_Start()
-        {
-            AreaRegistration.RegisterAllAreas();
-            FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
-            RouteConfig.RegisterRoutes(RouteTable.Routes);
-            BundleConfig.RegisterBundles(BundleTable.Bundles);
-            DbInterception.Add(new SchoolInterceptorTransientErrors());
-            DbInterception.Add(new SchoolInterceptorLogging());
-        }
-    }
-}
+// Global.asax.cs is not used in ASP.NET Core.
+// Application startup is handled by Program.cs.
+// This file is retained for reference only and is excluded from compilation
+// via the .csproj Compile Remove directive.

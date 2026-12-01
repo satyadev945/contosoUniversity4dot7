@@ -1,13 +1,8 @@
-﻿using System.Web;
-using System.Web.Mvc;
-
+// FilterConfig.cs is not used in ASP.NET Core.
+// Global filters are configured in Program.cs via builder.Services.AddControllersWithViews()
+// and middleware pipeline.
+// This file is retained for reference only.
 namespace ContosoUniversity
 {
-    public class FilterConfig
-    {
-        public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-        {
-            filters.Add(new HandleErrorAttribute());
-        }
-    }
+    // Intentionally empty - replaced by ASP.NET Core filter configuration in Program.cs
 }

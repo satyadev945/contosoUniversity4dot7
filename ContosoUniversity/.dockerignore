@@ -1,0 +1,100 @@
+# .dockerignore – ContosoUniversity
+# =============================================================================
+# Rule cz-dotnet-1040: Unoptimized Web Forms Container Image Size
+# Excludes unnecessary files from the Docker build context to reduce image size
+# and improve deployment speed on AKS Windows/Linux node pools.
+# =============================================================================
+
+# ── Build output directories ──────────────────────────────────────────────────
+bin/
+obj/
+
+# ── PDB / debug symbol files (bloat container image; not needed at runtime) ──
+*.pdb
+**/*.pdb
+
+# ── Source code files (not needed in runtime image; multi-stage build handles) ─
+*.cs
+*.cshtml
+*.csproj
+*.sln
+*.resx
+*.Designer.cs
+
+# ── Visual Studio / IDE files ─────────────────────────────────────────────────
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vbproj.user
+*.fsproj.user
+*.dbmdl
+*.jfm
+*.pfx
+*.publishsettings
+
+# ── NuGet packages (restored during docker build; not needed in context) ──────
+packages/
+*.nupkg
+*.snupkg
+
+# ── Temporary / intermediate build files ─────────────────────────────────────
+*.tmp
+*.temp
+*.cache
+*.bak
+*.orig
+*~
+Thumbs.db
+Desktop.ini
+[Tt]emp/
+[Tt]mp/
+
+# ── Test projects and results ─────────────────────────────────────────────────
+TestResults/
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*/
+
+# ── Log files ─────────────────────────────────────────────────────────────────
+*.log
+logs/
+[Ll]ogs/
+
+# ── OS-specific files ─────────────────────────────────────────────────────────
+.DS_Store
+ehthumbs.db
+[Dd]esktop.ini
+
+# ── Git / source control ──────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+.gitmodules
+
+# ── Docker files (avoid recursive copy into build context) ────────────────────
+Dockerfile
+.dockerignore
+
+# ── Documentation and non-runtime assets ─────────────────────────────────────
+README.md
+*.md
+docs/
+images/
+
+# ── CI/CD pipeline files ──────────────────────────────────────────────────────
+.github/
+.azuredevops/
+azure-pipelines.yml
+*.yml
+*.yaml
+
+# ── Application Insights config (runtime config injected via env vars) ────────
+ApplicationInsights.config
+
+# ── Web.Debug.config / Web.Release.config (transform files; not needed in image)
+Web.Debug.config
+Web.Release.config
