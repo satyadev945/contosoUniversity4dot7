@@ -1,40 +1,26 @@
 # .dockerignore – ContosoUniversity
 # =============================================================================
-# Rule cz-dotnet-1040: Unoptimized Web Forms Container Image Size
 # Excludes unnecessary files from the Docker build context to reduce image size
-# and improve deployment speed on AKS Windows/Linux node pools.
+# and improve deployment speed on AKS Linux node pools.
 # =============================================================================
 
 # ── Build output directories ──────────────────────────────────────────────────
 bin/
 obj/
 
-# ── PDB / debug symbol files (bloat container image; not needed at runtime) ──
+# ── PDB / debug symbol files ──────────────────────────────────────────────────
 *.pdb
 **/*.pdb
 
-# ── Source code files (not needed in runtime image; multi-stage build handles) ─
-*.cs
-*.cshtml
-*.csproj
-*.sln
-*.resx
-*.Designer.cs
-
 # ── Visual Studio / IDE files ─────────────────────────────────────────────────
 .vs/
+.vscode/
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
-*.vbproj.user
-*.fsproj.user
-*.dbmdl
-*.jfm
-*.pfx
-*.publishsettings
 
-# ── NuGet packages (restored during docker build; not needed in context) ──────
+# ── NuGet packages ────────────────────────────────────────────────────────────
 packages/
 *.nupkg
 *.snupkg
@@ -48,12 +34,9 @@ packages/
 *~
 Thumbs.db
 Desktop.ini
-[Tt]emp/
-[Tt]mp/
 
 # ── Test projects and results ─────────────────────────────────────────────────
 TestResults/
-[Tt]est[Rr]esults/
 *.trx
 *.coverage
 *.coveragexml
@@ -62,22 +45,16 @@ coverage*/
 # ── Log files ─────────────────────────────────────────────────────────────────
 *.log
 logs/
-[Ll]ogs/
 
 # ── OS-specific files ─────────────────────────────────────────────────────────
 .DS_Store
 ehthumbs.db
-[Dd]esktop.ini
 
 # ── Git / source control ──────────────────────────────────────────────────────
 .git/
 .gitignore
 .gitattributes
 .gitmodules
-
-# ── Docker files (avoid recursive copy into build context) ────────────────────
-Dockerfile
-.dockerignore
 
 # ── Documentation and non-runtime assets ─────────────────────────────────────
 README.md
@@ -89,12 +66,13 @@ images/
 .github/
 .azuredevops/
 azure-pipelines.yml
-*.yml
-*.yaml
 
-# ── Application Insights config (runtime config injected via env vars) ────────
+# ── Application Insights config ───────────────────────────────────────────────
 ApplicationInsights.config
 
-# ── Web.Debug.config / Web.Release.config (transform files; not needed in image)
+# ── Web transform files ───────────────────────────────────────────────────────
 Web.Debug.config
 Web.Release.config
+
+# ── Launch settings (local dev only) ─────────────────────────────────────────
+**/Properties/launchSettings.json
