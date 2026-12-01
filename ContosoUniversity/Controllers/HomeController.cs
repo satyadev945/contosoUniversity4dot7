@@ -1,47 +1,49 @@
-﻿using ContosoUniversity.DAL;
-using ContosoUniversity.ViewModels;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ContosoUniversity.DAL;
+using ContosoUniversity.ViewModels;
 
 namespace ContosoUniversity.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly SchoolContext _db;
 
-        private SchoolContext db = new SchoolContext();
+        public HomeController(SchoolContext db)
+        {
+            _db = db;
+        }
 
-        public ActionResult Index()
+        public IActionResult Index()
         {
             return View();
         }
 
-        public ActionResult About()
+        public async Task<IActionResult> About()
         {
-            IQueryable<EnrollmentDataGroup> data = from student in db.Students
-                                                   group student by student.EnrollmentDate into dataGroup
-                                                   select new EnrollmentDataGroup()
-                                                   {
-                                                       EnrollmentDate = dataGroup.Key,
-                                                       StudentCount = dataGroup.Count()
-                                                   };
+            var data = await _db.Students
+                .GroupBy(s => s.EnrollmentDate)
+                .Select(g => new EnrollmentDataGroup
+                {
+                    EnrollmentDate = g.Key,
+                    StudentCount = g.Count()
+                })
+                .ToListAsync();
 
-            return View(data.ToList());
+            return View(data);
         }
 
-        public ActionResult Contact()
+        public IActionResult Contact()
         {
             ViewBag.Message = "Your contact page.";
-
             return View();
         }
 
-        protected override void Dispose(bool disposing)
+        public IActionResult Error()
         {
-            db.Dispose();
-            base.Dispose(disposing);
+            return View();
         }
     }
 }

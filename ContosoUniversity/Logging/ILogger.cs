@@ -1,8 +1,9 @@
-﻿using System;
-//interface for logging database errors
+using System;
+
+// Interface for logging database errors - renamed from ILogger to avoid conflict with Microsoft.Extensions.Logging.ILogger
 namespace ContosoUniversity.Logging
 {
-    public interface ILogger
+    public interface ISchoolLogger
     {
         void Information(string message);
         void Information(string fmt, params object[] vars);

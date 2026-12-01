@@ -1,12 +1,11 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Text;
 
-
-//extends ILogger and logs error data sql
+// Extends ISchoolLogger and logs error data for SQL commands
 namespace ContosoUniversity.Logging
 {
-    public class Logger : ILogger
+    public class Logger : ISchoolLogger
     {
         public void Information(string message)
         {
@@ -62,16 +61,16 @@ namespace ContosoUniversity.Logging
         {
             TraceApi(componentName, method, timespan, string.Format(fmt, vars));
         }
+
         public void TraceApi(string componentName, string method, TimeSpan timespan, string properties)
         {
-            string message = String.Concat("Component:", componentName, ";Method:", method, ";Timespan:", timespan.ToString(), ";Properties:", properties);
+            string message = string.Concat("Component:", componentName, ";Method:", method,
+                ";Timespan:", timespan.ToString(), ";Properties:", properties);
             Trace.TraceInformation(message);
         }
 
         private static string FormatExceptionMessage(Exception exception, string fmt, object[] vars)
         {
-            // Simple exception formatting: for a more comprehensive version see 
-            // http://code.msdn.microsoft.com/windowsazure/Fix-It-app-for-Building-cdd80df4
             var sb = new StringBuilder();
             sb.Append(string.Format(fmt, vars));
             sb.Append(" Exception: ");
