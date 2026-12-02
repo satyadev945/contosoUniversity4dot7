@@ -1,0 +1,17 @@
+# Windows containers only: run with Docker switched to Windows containers on a Windows host
+# whose OS build matches the image's Windows Server version.
+services:
+  contosouniversity:
+    image: contosouniversity:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Application Insights instrumentation key (read by Microsoft.ApplicationInsights.Web 2.2)
+      APPINSIGHTS_INSTRUMENTATIONKEY: ${APPINSIGHTS_INSTRUMENTATIONKEY:?set APPINSIGHTS_INSTRUMENTATIONKEY}
+    volumes:
+      - ./logs:C:/inetpub/logs
+      - ./config:C:/config
