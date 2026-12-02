@@ -1,0 +1,18 @@
+# Windows containers only: run with Docker Desktop switched to Windows containers (Windows Server 2019 host or compatible).
+services:
+  retest-msql-m-mono-cs-2:
+    image: retest-msql-m-mono-cs-2:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: retest-msql-m-mono-cs-2
+    ports:
+      - "8080:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      # Application Insights (the application ships the Microsoft.ApplicationInsights.Web SDK); read from the shell that runs compose
+      APPINSIGHTS_INSTRUMENTATIONKEY: ${APPINSIGHTS_INSTRUMENTATIONKEY:?set APPINSIGHTS_INSTRUMENTATIONKEY}
+    volumes:
+      - ./logs:C:/inetpub/logs
+      - ./app-data:C:/inetpub/wwwroot/App_Data
+    restart: unless-stopped
