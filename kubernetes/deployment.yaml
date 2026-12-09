@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: defender-1
+  namespace: defender-1
+  labels:
+    app: defender-1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: defender-1
+  template:
+    metadata:
+      labels:
+        app: defender-1
+    spec:
+      # Windows containers run only on Windows nodes
+      nodeSelector:
+        kubernetes.io/os: windows
+      containers:
+        - name: defender-1
+          image: "{{IMAGE_URI}}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: APPINSIGHTS_INSTRUMENTATIONKEY
+              valueFrom:
+                secretKeyRef:
+                  name: defender-1-secrets
+                  key: appinsights-instrumentation-key
+                  optional: true
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 120
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6

@@ -1,0 +1,17 @@
+services:
+  defender-1:
+    image: defender-1:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: defender-1
+    ports:
+      - "8080:80"
+    environment:
+      # Application Insights (read by the Application Insights Web SDK from the environment)
+      APPINSIGHTS_INSTRUMENTATIONKEY: ${APPINSIGHTS_INSTRUMENTATIONKEY:?set APPINSIGHTS_INSTRUMENTATIONKEY}
+    volumes:
+      # IIS logs and the application's data folder
+      - ./logs:C:/inetpub/logs/LogFiles
+      - ./data:C:/inetpub/wwwroot/App_Data
+    restart: unless-stopped
