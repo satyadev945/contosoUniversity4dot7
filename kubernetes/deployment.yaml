@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contoso-university
+  namespace: contoso-university
+  labels:
+    app: contoso-university
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contoso-university
+  template:
+    metadata:
+      labels:
+        app: contoso-university
+    spec:
+      nodeSelector:
+        kubernetes.io/os: windows
+      containers:
+        - name: contoso-university
+          image: "{{IMAGE_URI}}"
+          ports:
+            - containerPort: 80
+          env:
+            - name: ASPNET_ENVIRONMENT
+              value: "Production"
+            - name: DB_HOST
+              value: "{{DB_HOST}}"
+            - name: DB_NAME
+              value: "{{DB_NAME}}"
+            - name: DB_USER
+              value: "{{DB_USER}}"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: contoso-university-secrets
+                  key: db-password
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3

@@ -1,0 +1,21 @@
+version: '3.9'
+
+services:
+  contoso-university:
+    image: contoso-university:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      - ASPNET_ENVIRONMENT=Production
+      - DB_HOST=${DB_HOST:?set DB_HOST}
+      - DB_NAME=${DB_NAME:?set DB_NAME}
+      - DB_USER=${DB_USER:?set DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - contoso-university-logs:C:\inetpub\logs\LogFiles
+      - ./ContosoUniversity/Web.config:C:\inetpub\wwwroot\Web.config:ro
+volumes:
+  contoso-university-logs:
