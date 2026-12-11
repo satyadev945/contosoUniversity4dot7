@@ -1,0 +1,20 @@
+services:
+  contosouniversity:
+    image: contosouniversity:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      # Connection string of the SQL Server the application uses (an external service)
+      SCHOOLCONTEXT_CONNECTION_STRING: "${SCHOOLCONTEXT_CONNECTION_STRING:?set SCHOOLCONTEXT_CONNECTION_STRING}"
+      APPINSIGHTS_INSTRUMENTATIONKEY: "${APPINSIGHTS_INSTRUMENTATIONKEY:-}"
+    volumes:
+      - contosouniversity-logs:C:/inetpub/logs
+      - contosouniversity-config:C:/inetpub/wwwroot/App_Data
+
+volumes:
+  contosouniversity-logs:
+  contosouniversity-config:
