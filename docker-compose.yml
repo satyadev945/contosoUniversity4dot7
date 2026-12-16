@@ -1,4 +1,4 @@
-# Solo el contenedor de la aplicacion (Windows). La base de datos SQL Server es externa y se alcanza por variable de entorno.
+# Solo el contenedor de la aplicacion (Windows). La base de datos PostgreSQL es externa y se alcanza por variable de entorno.
 # Requiere Docker en modo de contenedores de Windows y un host cuya version coincida con Windows Server 2019 (LTSC 2019).
 services:
   mono-op-msql:
@@ -10,7 +10,7 @@ services:
     ports:
       - "8080:80"
     environment:
-      # Cadena de conexion de SQL Server (credencial): se toma del shell que ejecuta compose
+      # Cadena de conexion de PostgreSQL (credencial): se toma del shell que ejecuta compose
       SCHOOLCONTEXT_CONNECTION_STRING: ${SCHOOLCONTEXT_CONNECTION_STRING:?set SCHOOLCONTEXT_CONNECTION_STRING}
       APPINSIGHTS_INSTRUMENTATIONKEY: ${APPINSIGHTS_INSTRUMENTATIONKEY:-}
     volumes:
