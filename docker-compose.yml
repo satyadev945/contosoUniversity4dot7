@@ -1,0 +1,20 @@
+# Local run of the application's Windows container (Docker Desktop in Windows containers mode).
+# The application reads no environment variables: its database comes from Web.config
+# (the default SchoolContext connection, EF LocalDB factory). No database service is defined here.
+services:
+  msql-mono-4:
+    image: msql-mono-4:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: msql-mono-4
+    ports:
+      - "8080:80"
+    volumes:
+      - msql-mono-4-iis-logs:C:\inetpub\logs
+      - msql-mono-4-app-data:C:\inetpub\wwwroot\App_Data
+    restart: unless-stopped
+
+volumes:
+  msql-mono-4-iis-logs:
+  msql-mono-4-app-data:
