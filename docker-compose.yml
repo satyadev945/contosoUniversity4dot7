@@ -1,0 +1,20 @@
+services:
+  mssqll-mono:
+    image: mssqll-mono:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      # Clave de Application Insights (la lee el SDK de Application Insights); sin valor en el archivo
+      APPINSIGHTS_INSTRUMENTATIONKEY: ${APPINSIGHTS_INSTRUMENTATIONKEY:?set APPINSIGHTS_INSTRUMENTATIONKEY}
+      # Cadena de conexion a SQL Server (contiene credenciales); la base de datos es externa
+      DB_CONNECTION_STRING: ${DB_CONNECTION_STRING:?set DB_CONNECTION_STRING}
+    volumes:
+      - mssqll-mono-config:C:\config
+      - mssqll-mono-data:C:\data
+
+volumes:
+  mssqll-mono-config:
+  mssqll-mono-data:

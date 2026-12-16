@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mssqll-mono
+  namespace: mssqll-mono
+  labels:
+    app: mssqll-mono
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mssqll-mono
+  template:
+    metadata:
+      labels:
+        app: mssqll-mono
+    spec:
+      nodeSelector:
+        kubernetes.io/os: windows
+      containers:
+        - name: mssqll-mono
+          image: "{{IMAGE_URI}}"
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: APPINSIGHTS_INSTRUMENTATIONKEY
+              valueFrom:
+                secretKeyRef:
+                  name: mssqll-mono-secrets
+                  key: APPINSIGHTS_INSTRUMENTATIONKEY
+            - name: DB_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: mssqll-mono-secrets
+                  key: DB_CONNECTION_STRING
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 90
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
