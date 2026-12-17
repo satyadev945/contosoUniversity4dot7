@@ -1,0 +1,18 @@
+# Solo el contenedor de la aplicacion (contenedor Windows, requiere Docker en modo Windows containers).
+# La base de datos SQL Server es un servicio externo: no se define aqui.
+# La aplicacion no lee variables de entorno ni credenciales (no hay llamadas a getenv en el codigo);
+# su conexion a SQL Server se define en Web.config (connectionStrings), ver docs/DEPLOYMENT.md.
+services:
+  mssql-mono-cs:
+    image: mssql-mono-cs:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - ./config:C:/config
+      - mssql-mono-cs-data:C:/data
+
+volumes:
+  mssql-mono-cs-data:
