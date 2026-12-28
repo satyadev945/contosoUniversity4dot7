@@ -1,0 +1,21 @@
+services:
+  check-dotnet-with-mssql-db:
+    image: check-dotnet-with-mssql-db:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      # External SQL Server (not part of this compose file); credentials come from the shell that runs compose
+      DB_SERVER: ${DB_SERVER:?set DB_SERVER}
+      DB_NAME: ${DB_NAME:-ContosoUniversity}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - app-data:C:\inetpub\wwwroot\App_Data
+      - app-logs:C:\inetpub\logs
+
+volumes:
+  app-data:
+  app-logs:

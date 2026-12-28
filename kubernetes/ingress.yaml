@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: check-dotnet-with-mssql-db-ingress
+  namespace: check-dotnet-with-mssql-db
+  labels:
+    app: check-dotnet-with-mssql-db
+  annotations:
+    kubernetes.io/ingress.class: azure/application-gateway
+spec:
+  rules:
+    - host: check-dotnet-with-mssql-db.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: check-dotnet-with-mssql-db-service
+                port:
+                  number: 80

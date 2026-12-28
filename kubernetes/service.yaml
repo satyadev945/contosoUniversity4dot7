@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: check-dotnet-with-mssql-db-service
+  namespace: check-dotnet-with-mssql-db
+  labels:
+    app: check-dotnet-with-mssql-db
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: check-dotnet-with-mssql-db

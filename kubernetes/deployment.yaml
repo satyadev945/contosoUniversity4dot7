@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: check-dotnet-with-mssql-db
+  namespace: check-dotnet-with-mssql-db
+  labels:
+    app: check-dotnet-with-mssql-db
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: check-dotnet-with-mssql-db
+  template:
+    metadata:
+      labels:
+        app: check-dotnet-with-mssql-db
+    spec:
+      # Windows containers run only on Windows nodes
+      nodeSelector:
+        kubernetes.io/os: windows
+      containers:
+        - name: check-dotnet-with-mssql-db
+          image: "{{IMAGE_URI}}"
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: DB_SERVER
+              value: "{{DB_SERVER}}"
+            - name: DB_NAME
+              value: "{{DB_NAME}}"
+            - name: DB_USER
+              value: "{{DB_USER}}"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: check-dotnet-with-mssql-db-secrets
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+          # The application has no health endpoint, so the probes check the IIS port
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
