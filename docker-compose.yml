@@ -1,0 +1,26 @@
+services:
+  retest-dotnet-with-mssql-db:
+    image: retest-dotnet-with-mssql-db:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: retest-dotnet-with-mssql-db
+    # IIS in the Windows container listens on port 80
+    ports:
+      - "8080:80"
+    environment:
+      # The external SQL Server is reached through these variables (it is not part of this compose file).
+      # The application has no connectionStrings entry of its own: see docs/DEPLOYMENT.md, "Database connection".
+      DB_SERVER: ${DB_SERVER:-localhost,1433}
+      DB_NAME: ${DB_NAME:-ContosoUniversity}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      # IIS logs and application data
+      - iis-logs:C:\inetpub\logs
+      - app-data:C:\inetpub\wwwroot\App_Data
+    restart: unless-stopped
+
+volumes:
+  iis-logs:
+  app-data:

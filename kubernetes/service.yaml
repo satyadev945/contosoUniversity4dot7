@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: retest-dotnet-with-mssql-db-service
+  namespace: retest-dotnet-with-mssql-db
+  labels:
+    app: retest-dotnet-with-mssql-db
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: retest-dotnet-with-mssql-db
