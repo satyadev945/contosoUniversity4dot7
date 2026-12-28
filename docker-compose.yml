@@ -1,0 +1,24 @@
+# Windows containers: run with Docker switched to Windows containers.
+# Set the variables in the shell before "docker compose up", for example:
+#   $env:DB_PASSWORD = "..."   (PowerShell)     set DB_PASSWORD=...   (cmd)
+# The SQL Server database is an external service reached through these variables.
+services:
+  contosouniversity:
+    image: contosouniversity:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      DB_SERVER: ${DB_SERVER:-host.docker.internal,1433}
+      DB_NAME: ${DB_NAME:-ContosoUniversity}
+      DB_USER: ${DB_USER:-sa}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - ./config:C:/config
+      - contosouniversity-data:C:/data
+    restart: unless-stopped
+
+volumes:
+  contosouniversity-data:
