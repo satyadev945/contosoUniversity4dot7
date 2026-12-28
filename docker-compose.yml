@@ -1,0 +1,19 @@
+services:
+  res-dotnet:
+    image: res-dotnet:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      # Application Insights is the only external service the configuration names.
+      # The application reads no credentials from the environment.
+      APPINSIGHTS_INSTRUMENTATIONKEY: "${APPINSIGHTS_INSTRUMENTATIONKEY:-}"
+    volumes:
+      # IIS logs (data written by the container)
+      - res-dotnet-logs:C:\inetpub\logs
+    restart: unless-stopped
+
+volumes:
+  res-dotnet-logs:
