@@ -1,0 +1,24 @@
+# Windows containers only: switch Docker Desktop to "Windows containers" before running.
+# The database is NOT part of this file: SQL Server is an external service reached via
+# the environment variables below.
+services:
+  dotnet-mssql-mono:
+    image: dotnet-mssql-mono:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dotnet-mssql-mono
+    ports:
+      - "8080:80"
+    environment:
+      DB_SERVER: ${DB_SERVER:-host.docker.internal}
+      DB_NAME: ${DB_NAME:-ContosoUniversity}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - ./config:C:/config
+      - app-data:C:/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dotnet-mssql-mono
+  labels:
+    name: dotnet-mssql-mono
