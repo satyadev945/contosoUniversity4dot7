@@ -6,6 +6,17 @@ namespace ContosoUniversity.DAL
 {
     public class SchoolContext : DbContext
     {
+        // Parameterless constructor: connection by convention (context type name) on the
+        // default connection factory of SchoolConfiguration; used by EF6 Migrations tooling.
+        public SchoolContext()
+        {
+        }
+
+        // Connection string supplied from appsettings.json (ConnectionStrings:SchoolContext).
+        public SchoolContext(string connectionString) : base(connectionString)
+        {
+        }
+
         public DbSet<Course> Courses { get; set; }
         public DbSet<Department> Departments { get; set; }
         public DbSet<Enrollment> Enrollments { get; set; }
