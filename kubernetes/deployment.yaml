@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnet10-upgrade-mssql-db
+  namespace: dotnet10-upgrade-mssql-db
+  labels:
+    app: dotnet10-upgrade-mssql-db
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dotnet10-upgrade-mssql-db
+  template:
+    metadata:
+      labels:
+        app: dotnet10-upgrade-mssql-db
+    spec:
+      # Windows containers run only on Windows nodes.
+      nodeSelector:
+        kubernetes.io/os: windows
+      containers:
+        - name: dotnet10-upgrade-mssql-db
+          image: "{{IMAGE_URI}}"
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: DB_SERVER
+              value: "{{DB_SERVER}}"
+            - name: DB_NAME
+              value: "{{DB_NAME}}"
+            - name: APPINSIGHTS_INSTRUMENTATIONKEY
+              value: "{{APPINSIGHTS_INSTRUMENTATIONKEY}}"
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: dotnet10-upgrade-mssql-db-secrets
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: dotnet10-upgrade-mssql-db-secrets
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+          # The application has no health endpoint: TCP probes on the IIS port.
+          # IIS and ASP.NET take a while to start in a Windows container.
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6

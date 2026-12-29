@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dotnet10-upgrade-mssql-db-service
+  namespace: dotnet10-upgrade-mssql-db
+  labels:
+    app: dotnet10-upgrade-mssql-db
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: dotnet10-upgrade-mssql-db

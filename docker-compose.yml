@@ -1,0 +1,24 @@
+# Windows container: run with Docker Desktop switched to Windows containers.
+# The SQL Server database is external: it is reached through the DB_* variables below.
+# Credentials come from the environment of the shell that runs compose, never from this file.
+services:
+  dotnet10-upgrade-mssql-db:
+    image: dotnet10-upgrade-mssql-db:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      DB_SERVER: ${DB_SERVER:-sqlserver.example.com}
+      DB_NAME: ${DB_NAME:-ContosoUniversity}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      APPINSIGHTS_INSTRUMENTATIONKEY: ${APPINSIGHTS_INSTRUMENTATIONKEY:-}
+    volumes:
+      - app-data:C:\inetpub\wwwroot\App_Data
+      - ./config:C:\app-config:ro
+    restart: unless-stopped
+
+volumes:
+  app-data:
