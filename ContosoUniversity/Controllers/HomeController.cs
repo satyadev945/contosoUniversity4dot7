@@ -3,22 +3,27 @@ using ContosoUniversity.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ContosoUniversity.Controllers
 {
     public class HomeController : Controller
     {
 
-        private SchoolContext db = new SchoolContext();
+        private readonly SchoolContext db;
 
-        public ActionResult Index()
+        public HomeController(SchoolContext context)
+        {
+            db = context;
+        }
+
+        public IActionResult Index()
         {
             return View();
         }
 
-        public ActionResult About()
+        public IActionResult About()
         {
             IQueryable<EnrollmentDataGroup> data = from student in db.Students
                                                    group student by student.EnrollmentDate into dataGroup
@@ -31,17 +36,18 @@ namespace ContosoUniversity.Controllers
             return View(data.ToList());
         }
 
-        public ActionResult Contact()
+        public IActionResult Contact()
         {
             ViewBag.Message = "Your contact page.";
 
             return View();
         }
 
-        protected override void Dispose(bool disposing)
+        // Target of UseExceptionHandler: renders Views/Shared/Error.cshtml, as HandleErrorAttribute did.
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
         {
-            db.Dispose();
-            base.Dispose(disposing);
+            return View();
         }
     }
 }

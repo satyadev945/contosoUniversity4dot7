@@ -41,8 +41,9 @@ namespace ContosoUniversity.DAL
             // The instance of SQL Server you attempted to connect to does not support encryption
             var sqlErrorNumber = 20;
 
-            var sqlErrorCtor = typeof(SqlError).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Where(c => c.GetParameters().Count() == 7).Single();
-            var sqlError = sqlErrorCtor.Invoke(new object[] { sqlErrorNumber, (byte)0, (byte)0, "", "", "", 1 });
+            // System.Data.SqlClient on .NET has no 7-parameter SqlError constructor; the one without win32ErrorCode takes an extra Exception.
+            var sqlErrorCtor = typeof(SqlError).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Where(c => c.GetParameters().Count() == 8).Single();
+            var sqlError = sqlErrorCtor.Invoke(new object[] { sqlErrorNumber, (byte)0, (byte)0, "", "", "", 1, null });
 
             var errorCollection = Activator.CreateInstance(typeof(SqlErrorCollection), true);
             var addMethod = typeof(SqlErrorCollection).GetMethod("Add", BindingFlags.Instance | BindingFlags.NonPublic);
